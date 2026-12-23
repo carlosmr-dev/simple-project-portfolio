@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: CMR Portfolio
+ * Plugin Name: Simple Project Portfolio
  * Description: Publish case studies with challenges, solutions, results and project links.
  * Version: 1.0.0
  * Requires at least: 6.0
@@ -9,7 +9,7 @@
  * Author URI: https://carlosmr.com
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: cmr-project
+ * Text Domain: simple-project-portfolio
  * Domain Path: /languages
  */
 
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 
 add_action( 'init', static function () {
     // Bundled Spanish translations also work in standalone ZIP installs.
-    load_plugin_textdomain( 'cmr-project', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+    load_plugin_textdomain( 'simple-project-portfolio', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 }, 0 );
 
 const TYPE = 'cmr_project';
@@ -27,30 +27,30 @@ const TOPIC = 'cmr_project_topic';
 
 function schema() {
     return array(
-        'challenge' => array( __('Challenge', 'cmr-project'), 'text' ),
-        'solution' => array( __('Solution', 'cmr-project'), 'text' ),
-        'result' => array( __('Result', 'cmr-project'), 'text' ),
-        'link' => array( __('Visit project', 'cmr-project'), 'url' ),
+        'challenge' => array( __('Challenge', 'simple-project-portfolio'), 'text' ),
+        'solution' => array( __('Solution', 'simple-project-portfolio'), 'text' ),
+        'result' => array( __('Result', 'simple-project-portfolio'), 'text' ),
+        'link' => array( __('Visit project', 'simple-project-portfolio'), 'url' ),
     );
 }
 
 function register_content() {
     register_post_type( TYPE, array(
-        'labels' => array( 'name' => __('Projects', 'cmr-project'), 'singular_name' => __('Project', 'cmr-project'), 'add_new_item' => __('Project', 'cmr-project') ),
+        'labels' => array( 'name' => __('Projects', 'simple-project-portfolio'), 'singular_name' => __('Project', 'simple-project-portfolio'), 'add_new_item' => __('Project', 'simple-project-portfolio') ),
         'public' => true, 'show_ui' => true, 'show_in_rest' => true,
         'has_archive' => false, 'rewrite' => false,
         'menu_icon' => 'dashicons-portfolio',
         'supports' => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions', 'page-attributes' ),
     ) );
     register_taxonomy( TOPIC, TYPE, array(
-        'label' => __('Services', 'cmr-project'), 'hierarchical' => true, 'show_admin_column' => true,
+        'label' => __('Services', 'simple-project-portfolio'), 'hierarchical' => true, 'show_admin_column' => true,
         'public' => false, 'show_ui' => true, 'show_in_rest' => true, 'rewrite' => false,
     ) );
 }
 add_action( 'init', __NAMESPACE__ . '\\register_content' );
 
 add_action( 'add_meta_boxes_cmr_project', static function () {
-    add_meta_box( 'cmr-project', __('Details', 'cmr-project'), static function ( $post ) {
+    add_meta_box( 'cmr-project', __('Details', 'simple-project-portfolio'), static function ( $post ) {
         wp_nonce_field( 'cmr_project', 'cmr_project_nonce' );
         foreach ( schema() as $key => list( $label, $kind ) ) {
             $value = get_post_meta( $post->ID, '_cmr_project_' . $key, true );
@@ -128,7 +128,7 @@ add_shortcode( 'cmr_projects', static function ( $atts ) {
 
     $list = new \WP_Query( $args );
 
-    if ( ! $list->posts ) $html .= '<p>' . esc_html( __('No results.', 'cmr-project') ) . '</p>';
+    if ( ! $list->posts ) $html .= '<p>' . esc_html( __('No results.', 'simple-project-portfolio') ) . '</p>';
     foreach ( $list->posts as $item ) {
         $id = $item->ID;
         $title = esc_html( get_the_title( $id ) );
@@ -136,8 +136,8 @@ add_shortcode( 'cmr_projects', static function ( $atts ) {
             . '<h3><a href="' . esc_url( get_permalink( $id ) ) . '">' . $title . '</a></h3>'
             . wpautop( esc_html( get_the_excerpt( $item ) ) ) . details( $id ) . '</article>';
     }
-    if ( $page > 1 ) $html .= '<a href="' . esc_url( add_query_arg( 'cmr_project_page', $page - 1 ) ) . '">' . esc_html( __('Previous', 'cmr-project') ) . '</a> ';
-    if ( $page < $list->max_num_pages ) $html .= '<a href="' . esc_url( add_query_arg( 'cmr_project_page', $page + 1 ) ) . '">' . esc_html( __('Next', 'cmr-project') ) . '</a>';
+    if ( $page > 1 ) $html .= '<a href="' . esc_url( add_query_arg( 'cmr_project_page', $page - 1 ) ) . '">' . esc_html( __('Previous', 'simple-project-portfolio') ) . '</a> ';
+    if ( $page < $list->max_num_pages ) $html .= '<a href="' . esc_url( add_query_arg( 'cmr_project_page', $page + 1 ) ) . '">' . esc_html( __('Next', 'simple-project-portfolio') ) . '</a>';
     $busy = false;
     return $html . '</section>';
 } );

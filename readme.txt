@@ -1,4 +1,4 @@
-=== CMR Portfolio ===
+=== Simple Project Portfolio ===
 Contributors: carlosmr96
 Donate link: https://www.paypal.me/carlosmr96/5
 Tags: portfolio, projects, gallery
