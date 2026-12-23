@@ -1,0 +1,35 @@
+msgid ""
+msgstr "Project-Id-Version: cmr-project 0.1.0\nContent-Type: text/plain; charset=UTF-8\nLanguage: es_ES\nPlural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Challenge"
+msgstr ""
+
+msgid "Details"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "No results."
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Project"
+msgstr ""
+
+msgid "Projects"
+msgstr ""
+
+msgid "Result"
+msgstr ""
+
+msgid "Services"
+msgstr ""
+
+msgid "Solution"
+msgstr ""
+
+msgid "Visit project"
+msgstr ""
